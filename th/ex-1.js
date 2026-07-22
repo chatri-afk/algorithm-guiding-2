@@ -7,6 +7,27 @@
 
 function heaviestBagPair(bagWeights) {
   // Start Coding Here
+  // เพื่อเพิ่ม performance ของ code จะใช้การวนลูปแบบขนาน
+  // ถ้ามีกระเป๋าไม่ถึง 2 ใบ ให้ Return null
+  if (bagWeights.length < 2) {
+    return null;
+  }
+  // ถ้ามีกระเป๋าเพียง 2 ใบ ให้ Return กระเป๋านักเรียนคู่ที่มีน้ำหนักรวมกันมากที่สุด
+  if (bagWeights.length === 2) {
+    return bagWeights;
+  }
+  // ถ้ามีกระเป๋ามากกว่า 2 ใบ ให้หา คู่กระเป๋าที่มีน้ำหนักรวมกันมากที่สุด
+  let maxWeight = 0;
+  let maxPair = [];
+  for (let i = 0; i < bagWeights.length - 1; i++) {
+    for (let j = i + 1; j < bagWeights.length; j++) {
+      if (bagWeights[i] + bagWeights[j] > maxWeight) {
+        maxWeight = bagWeights[i] + bagWeights[j];
+        maxPair = [bagWeights[i], bagWeights[j]];
+      }
+    }
+  }
+  return maxPair + ' เพราะเป็นคู่กระเป๋าที่หนักที่สุด (' + maxWeight + ' กก.)';
 }
 
 console.log(heaviestBagPair([5, 8, 12, 15, 7]));
